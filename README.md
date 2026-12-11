@@ -8,6 +8,7 @@ A small static website: plain HTML, CSS and JavaScript. No build step, no depend
 - `style.css` - styling
 - `script.js` - behaviour and content (the ntfy topic goes here)
 - `robots.txt` - asks search engines not to index the site
+- `manifest.webmanifest`, `sw.js`, `icon-*.png`, `apple-touch-icon.png` - make it installable as an app
 
 ## 1. Notifications (ntfy)
 
@@ -45,6 +46,14 @@ Steps:
 3. Upload these files to the root of the repository (or `git push` them).
 4. Go to Settings > Pages. Under "Build and deployment", choose "Deploy from a branch", branch `main`, folder `/ (root)`. Save.
 5. Wait a minute or two, then open the site URL.
+
+## Installing it like an app (PWA)
+
+The site is installable. On Android, open it in Chrome, tap the menu (three dots), then "Add to Home screen" or "Install app". It then opens full screen with its own icon.
+
+- It needs the https address (GitHub Pages provides this), not a local file.
+- `sw.js` loads the newest files when online and falls back to saved copies offline. Pushed updates reach installed copies the next time she opens it online.
+- Icons are `icon-*.png`; names and colours are in `manifest.webmanifest`.
 
 ## Privacy
 

@@ -383,5 +383,12 @@ $("jn-clear").addEventListener("click", () => {
   });
 })();
 
+/* ---------- Make it installable (PWA) ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* works fine without it */ });
+  });
+}
+
 /* ---------- Go ---------- */
 route();
