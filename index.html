@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A quiet corner</title>
+  <meta name="description" content="A small, private-feeling corner of the internet.">
+  <!-- Ask search engines to leave this page alone (polite crawlers obey; it is not security). -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F0EAF5">
+  <!-- Tiny inline SVG favicon, so there is no external file to go missing -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F0EAF5'/%3E%3Cpath d='M21 8a9 9 0 1 0 3 12 7.5 7.5 0 0 1-3-12z' fill='%23554A68'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Faint star field, purely decorative -->
+  <svg class="sky" aria-hidden="true" focusable="false" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice">
+    <g fill="#554A68">
+      <circle class="tw" cx="40" cy="70" r="1.4"/><circle class="tw d2" cx="340" cy="40" r="1.1"/>
+      <circle class="tw d3" cx="370" cy="190" r="1.5"/><circle class="tw" cx="22" cy="300" r="1"/>
+      <circle class="tw d2" cx="350" cy="420" r="1.2"/><circle class="tw d3" cx="60" cy="520" r="1.3"/>
+      <circle class="tw" cx="320" cy="640" r="1"/><circle class="tw d2" cx="30" cy="720" r="1.4"/>
+    </g>
+    <g fill="none" stroke="#554A68" stroke-width="1" stroke-linecap="round" opacity=".5">
+      <path d="M300 110 l0 8 M296 114 l8 0"/><path d="M70 410 l0 8 M66 414 l8 0"/><path d="M360 560 l0 8 M356 564 l8 0"/>
+    </g>
+  </svg>
+
+  <main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section class="view" id="view-home" data-view="home" hidden>
+      <button class="moon-btn" id="moon" type="button" aria-label="Moon illustration">
+        <svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true" focusable="false">
+          <path d="M70 14a36 36 0 1 0 22 62A30 30 0 0 1 70 14z" fill="#554A68"/>
+          <path d="M18 78q10-10 20-4t18-2 16 2 14-4" fill="none" stroke="#85798D" stroke-width="1.6" stroke-linecap="round" opacity=".0"/>
+          <g fill="#85798D">
+            <circle cx="96" cy="22" r="2.2"/><circle cx="108" cy="46" r="1.5"/><circle cx="14" cy="30" r="1.6"/>
+          </g>
+          <path d="M100 8 l0 9 M95.5 12.5 l9 0" stroke="#85798D" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <h1 class="title" tabindex="-1">A little corner for you.</h1>
+      <p class="sub">No pressure. No explanations required.</p>
+
+      <h2 class="ask">What's on your mind?</h2>
+
+      <div class="cards">
+        <a class="card c-lav" href="#signal/mind">
+          <span class="emoji" aria-hidden="true">🌀</span>
+          <span class="card-t">My mind won't stop thinking</span>
+          <span class="card-d">When your thoughts are going in circles.</span>
+        </a>
+        <a class="card c-sage" href="#signal/heavy">
+          <span class="emoji" aria-hidden="true">🌧️</span>
+          <span class="card-t">I'm having a difficult day</span>
+          <span class="card-d">When things feel a little heavier than usual.</span>
+        </a>
+        <a class="card c-peach" href="#signal/miss">
+          <span class="emoji" aria-hidden="true">🌙</span>
+          <span class="card-t">I miss talking to you</span>
+          <span class="card-d">When you feel a little distance between us.</span>
+        </a>
+        <a class="card c-lav2" href="#signal/share">
+          <span class="emoji" aria-hidden="true">☀️</span>
+          <span class="card-t">I just want to share something</span>
+          <span class="card-d">A thought, a discovery, or something random.</span>
+        </a>
+      </div>
+
+      <a class="psych-link" href="#psych">
+        <span>
+          <strong>A little psychology corner</strong>
+          <small>Small experiments for a curious mind.</small>
+        </span>
+        <span aria-hidden="true">›</span>
+      </a>
+
+      <p class="foot">You don't have to explain everything. Sometimes a little signal is enough.</p>
+    </section>
+
+    <!-- ============ SIGNAL (shared by the four cards, filled by script.js) ============ -->
+    <section class="view" id="view-signal" data-view="signal" hidden>
+      <a class="back" href="#home">‹ Back</a>
+      <div class="panel">
+        <div class="big-emoji" id="sig-emoji" aria-hidden="true"></div>
+        <h1 class="title small" id="sig-line" tabindex="-1"></h1>
+
+        <label class="lbl" for="sig-text">Your message (edit it however you like)</label>
+        <textarea id="sig-text" rows="4" maxlength="500"></textarea>
+
+        <div class="row">
+          <button class="btn primary" id="sig-send" type="button">Send a little signal</button>
+          <button class="btn ghost" id="sig-reset" type="button">Reset</button>
+        </div>
+        <p class="note">This sends your message to me as a notification, right away. No account or phone number needed, and nothing else about you is sent. It travels through ntfy.sh, a free notification service.</p>
+
+        <p class="sent" id="sig-sent" role="status" hidden>Sent. You can close this whenever you like.</p>
+
+        <div class="setup" id="sig-setup" hidden>
+          <strong>One-time setup needed</strong>
+          <p>This button isn't connected yet. Open <code>script.js</code> and set <code>CONFIG.ntfyTopic</code> to your ntfy topic.</p>
+          <button class="btn ghost" id="sig-copy" type="button">Copy message instead</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PSYCHOLOGY HUB ============ -->
+    <section class="view" id="view-psych" data-view="psych" hidden>
+      <a class="back" href="#home">‹ Back</a>
+      <h1 class="title small" tabindex="-1">A little psychology corner</h1>
+      <p class="sub">Curious about minds, including your own.</p>
+      <div class="cards">
+        <a class="card c-lav" href="#fact"><span class="emoji" aria-hidden="true">🔍</span><span class="card-t">Fact or assumption?</span><span class="card-d">Pull apart what happened from what we add.</span></a>
+        <a class="card c-sage" href="#thought"><span class="emoji" aria-hidden="true">💭</span><span class="card-t">A thought experiment</span><span class="card-d">One question at a time. No wrong answers.</span></a>
+        <a class="card c-peach" href="#mood"><span class="emoji" aria-hidden="true">🫖</span><span class="card-t">Mood check-in</span><span class="card-d">How are you, roughly?</span></a>
+        <a class="card c-lav2" href="#journal"><span class="emoji" aria-hidden="true">📓</span><span class="card-t">A private notebook</span><span class="card-d">Stays on this device only.</span></a>
+      </div>
+    </section>
+
+    <!-- ============ FACT OR ASSUMPTION ============ -->
+    <section class="view" id="view-fact" data-view="fact" hidden>
+      <a class="back" href="#psych">‹ Back</a>
+      <h1 class="title small" tabindex="-1">Fact or assumption?</h1>
+      <div class="panel">
+        <p class="scenario" id="fact-scenario"></p>
+        <div class="steps" id="fact-steps">
+          <div class="step" id="fact-1" hidden><h3>What actually happened</h3><p></p></div>
+          <div class="step" id="fact-2" hidden><h3>What might be an assumption</h3><p></p></div>
+          <div class="step" id="fact-3" hidden><h3>Other explanations</h3><p></p></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="fact-next" type="button">Show what happened</button>
+          <button class="btn ghost" id="fact-another" type="button">Another one</button>
+        </div>
+        <p class="note">Try answering in your head first. There's no scoring here.</p>
+      </div>
+    </section>
+
+    <!-- ============ THOUGHT EXPERIMENT ============ -->
+    <section class="view" id="view-thought" data-view="thought" hidden>
+      <a class="back" href="#psych">‹ Back</a>
+      <h1 class="title small" tabindex="-1">A thought experiment</h1>
+      <div class="panel">
+        <p class="scenario" id="th-q"></p>
+        <label class="lbl" for="th-a">Your answer (optional, and not saved anywhere)</label>
+        <textarea id="th-a" rows="4" maxlength="1000"></textarea>
+        <div class="step" id="th-r" hidden><h3>One possible reflection</h3><p></p></div>
+        <div class="row">
+          <button class="btn primary" id="th-reveal" type="button">Show a possible reflection</button>
+          <button class="btn ghost" id="th-next" type="button">Another question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOOD CHECK-IN ============ -->
+    <section class="view" id="view-mood" data-view="mood" hidden>
+      <a class="back" href="#psych">‹ Back</a>
+      <h1 class="title small" tabindex="-1">Mood check-in</h1>
+      <p class="sub">Pick whatever is closest.</p>
+      <div class="moods" id="mood-list" role="group" aria-label="Moods"></div>
+      <div class="panel mood-out" id="mood-out" hidden aria-live="polite">
+        <p id="mood-msg"></p>
+        <p class="note">Your choice isn't saved or sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRIVATE NOTEBOOK ============ -->
+    <section class="view" id="view-journal" data-view="journal" hidden>
+      <a class="back" href="#psych">‹ Back</a>
+      <h1 class="title small" tabindex="-1">A private notebook</h1>
+      <div class="panel">
+        <p class="note first">Notes are stored only in this browser, on this device. They aren't sent anywhere and don't sync to other devices. Clearing your browser data will remove them.</p>
+        <label class="lbl" for="jn-text">Write something down</label>
+        <textarea id="jn-text" rows="4" maxlength="2000"></textarea>
+        <div class="row">
+          <button class="btn primary" id="jn-save" type="button">Save note</button>
+          <button class="btn ghost" id="jn-clear" type="button">Delete all</button>
+        </div>
+        <ul class="notes" id="jn-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
