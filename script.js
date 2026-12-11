@@ -16,7 +16,7 @@
 const CONFIG = {
   ntfyTopic: "qc-g8g5k6pbqz92k2buh3s6llze",
   ntfyServer: "https://ntfy.sh",
-  cooldownSeconds: 20          // stops accidental double-sends
+  cooldownSeconds: 10         // stops accidental double-sends
 };
 
 /* ---------- Content: the four signals ---------- */
