@@ -95,7 +95,7 @@
           <button class="btn primary" id="sig-send" type="button">Send a little signal</button>
           <button class="btn ghost" id="sig-reset" type="button">Reset</button>
         </div>
-        <p class="note">This sends your message to me as a notification, right away. No account or phone number needed, and nothing else about you is sent. It travels through ntfy.sh, a free notification service.</p>
+        <p class="note">This goes straight to me.</p>
 
         <p class="sent" id="sig-sent" role="status" hidden>Sent. You can close this whenever you like.</p>
 
@@ -116,7 +116,7 @@
         <a class="card c-lav" href="#fact"><span class="emoji" aria-hidden="true">🔍</span><span class="card-t">Fact or assumption?</span><span class="card-d">Pull apart what happened from what we add.</span></a>
         <a class="card c-sage" href="#thought"><span class="emoji" aria-hidden="true">💭</span><span class="card-t">A thought experiment</span><span class="card-d">One question at a time. No wrong answers.</span></a>
         <a class="card c-peach" href="#mood"><span class="emoji" aria-hidden="true">🫖</span><span class="card-t">Mood check-in</span><span class="card-d">How are you, roughly?</span></a>
-        <a class="card c-lav2" href="#journal"><span class="emoji" aria-hidden="true">📓</span><span class="card-t">A private notebook</span><span class="card-d">Stays on this device only.</span></a>
+        <a class="card c-lav2" href="#journal"><span class="emoji" aria-hidden="true">📓</span><span class="card-t">A private notebook</span><span class="card-d">Just for you.</span></a>
       </div>
     </section>
 
@@ -135,7 +135,6 @@
           <button class="btn primary" id="fact-next" type="button">Show what happened</button>
           <button class="btn ghost" id="fact-another" type="button">Another one</button>
         </div>
-        <p class="note">Try answering in your head first. There's no scoring here.</p>
       </div>
     </section>
 
@@ -145,7 +144,7 @@
       <h1 class="title small" tabindex="-1">A thought experiment</h1>
       <div class="panel">
         <p class="scenario" id="th-q"></p>
-        <label class="lbl" for="th-a">Your answer (optional, and not saved anywhere)</label>
+        <label class="lbl" for="th-a">Your answer, if you want to</label>
         <textarea id="th-a" rows="4" maxlength="1000"></textarea>
         <div class="step" id="th-r" hidden><h3>One possible reflection</h3><p></p></div>
         <div class="row">
@@ -163,7 +162,6 @@
       <div class="moods" id="mood-list" role="group" aria-label="Moods"></div>
       <div class="panel mood-out" id="mood-out" hidden aria-live="polite">
         <p id="mood-msg"></p>
-        <p class="note">Your choice isn't saved or sent anywhere.</p>
       </div>
     </section>
 
@@ -172,7 +170,7 @@
       <a class="back" href="#psych">‹ Back</a>
       <h1 class="title small" tabindex="-1">A private notebook</h1>
       <div class="panel">
-        <p class="note first">Notes are stored only in this browser, on this device. They aren't sent anywhere and don't sync to other devices. Clearing your browser data will remove them.</p>
+        <p class="note first">Just for you, and just on this phone.</p>
         <label class="lbl" for="jn-text">Write something down</label>
         <textarea id="jn-text" rows="4" maxlength="2000"></textarea>
         <div class="row">

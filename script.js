@@ -356,7 +356,7 @@ $("jn-save").addEventListener("click", () => {
   if (!text) return;
   const notes = loadNotes();
   notes.push({ t: Date.now(), text });
-  if (saveNotes(notes)) { $("jn-text").value = ""; renderNotes(); toast("Saved on this device."); }
+  if (saveNotes(notes)) { $("jn-text").value = ""; renderNotes(); toast("Saved."); }
 });
 
 $("jn-clear").addEventListener("click", () => {
