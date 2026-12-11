@@ -31,10 +31,10 @@ const SIGNALS = {
     line: "Some days are just heavier than others. You don't have to pretend otherwise.",
     msg: "I'm having a difficult day. I'd appreciate talking to you when you're free."
   },
-  miss: {
+  free: {
     emoji: "🌙",
-    line: "Sometimes you just want a familiar voice.",
-    msg: "I'm feeling a little disconnected. Can we talk when you're free?"
+    line: "A good moment for a conversation?",
+    msg: "I'm free right now if you want to talk."
   },
   share: {
     emoji: "☀️",
@@ -80,6 +80,186 @@ const SCENARIOS = [
     fact: "You feel low this morning, and nothing specific has happened yet.",
     assume: "That the whole day is going to be bad, or that it must mean something is wrong.",
     other: "Poor sleep, hunger and tiredness shape mood a lot. Moods shift through the day. Feeling off doesn't always need a reason or a fix."
+  },
+  {
+    text: "A group chat goes quiet right after you send a joke.",
+    fact: "You sent a joke and nobody has replied to it yet.",
+    assume: "That it fell flat, or that people found it odd.",
+    other: "People may be busy, or smiled and didn't type. Group chats often move in bursts, and silence after a message is very common."
+  },
+  {
+    text: "A teacher or supervisor says \"Can we talk later?\" and gives no reason.",
+    fact: "They asked to talk later. No reason was given.",
+    assume: "That you're in trouble or did something wrong.",
+    other: "It could be a routine question, a scheduling matter, a favour, or good news. Short, vague requests are usually just short."
+  },
+  {
+    text: "You see photos of friends at a gathering you weren't invited to.",
+    fact: "They met up, and you weren't there.",
+    assume: "That you were left out on purpose, or that they don't like you.",
+    other: "It may have been a spur-of-the-moment plan, a small group who live nearby, or someone assumed you were busy."
+  },
+  {
+    text: "You get a lower mark than you hoped for.",
+    fact: "The result is lower than what you were aiming for.",
+    assume: "That it says something fixed about your ability.",
+    other: "One test measures one day. Tiredness, question style or strict marking can all play a part. A mark is information about preparation, not about your worth."
+  },
+  {
+    text: "Someone doesn't laugh at a story you tell.",
+    fact: "There was no laughter at the end of your story.",
+    assume: "That you were boring, or that it was a bad story.",
+    other: "They may be tired or distracted, or the humour may not suit them. Some people enjoy things quietly."
+  },
+  {
+    text: "You share something personal and the reply takes a long time.",
+    fact: "You shared something, and you haven't heard back yet.",
+    assume: "That you overshared and they've pulled away.",
+    other: "They may want to answer properly, be busy, not know what to say, or be a bit moved and need a minute."
+  },
+  {
+    text: "Conversation stops when you walk into the room.",
+    fact: "People were talking, and it paused when you arrived.",
+    assume: "That they were talking about you, and not kindly.",
+    other: "A sentence may have just ended. They may have been planning something. Pauses at arrivals happen all the time."
+  },
+  {
+    text: "Your phone is quiet all day.",
+    fact: "You got few notifications today.",
+    assume: "That nobody is thinking about you.",
+    other: "Everyone's days fill up. People often think of someone and never write, and quiet days say little about how people feel."
+  },
+  {
+    text: "A colleague gets praised in a meeting and you aren't mentioned.",
+    fact: "Someone else was praised, and your name wasn't said.",
+    assume: "That your work goes unnoticed or doesn't matter.",
+    other: "The praise was probably for one specific thing. Recognition shows up in other ways and at other times, and praising one person doesn't take anything away from another."
+  },
+  {
+    text: "You mispronounce a word in front of other people.",
+    fact: "You said a word differently from how it's usually said.",
+    assume: "That everyone noticed and judged you.",
+    other: "Most people didn't notice, and the ones who did have likely forgotten. We tend to overestimate how much others notice our slips (psychologists call it the spotlight effect)."
+  },
+  {
+    text: "Someone gives you a compliment and you think \"they're only being polite\".",
+    fact: "They said something kind about you.",
+    assume: "That they didn't really mean it.",
+    other: "People tend to mention what they actually notice. Being polite and being sincere aren't opposites."
+  },
+  {
+    text: "Your work comes back with three corrections.",
+    fact: "Three things were pointed out for change.",
+    assume: "That the work was poor, or that they think you're bad at this.",
+    other: "Corrections are what a review is for. A longer list can mean someone read it carefully and thought it was worth improving."
+  },
+  {
+    text: "A friend says \"I'm fine\" in a flat voice.",
+    fact: "They said they're fine, and the tone sounded flat.",
+    assume: "That they're secretly upset with you.",
+    other: "They could be tired, genuinely fine, dealing with something unrelated, or wanting some quiet."
+  },
+  {
+    text: "You sleep badly and decide the whole day is ruined.",
+    fact: "You slept less than usual.",
+    assume: "That today is going to go badly from start to finish.",
+    other: "Many people cope better on a short night than they expect, and tired days still hold good moments. Predictions about how a day will go are often wrong."
+  },
+  {
+    text: "You haven't heard back about an application in two weeks.",
+    fact: "Two weeks have passed without a reply.",
+    assume: "That you were rejected.",
+    other: "Many processes are slow. Decisions may not be made yet, or a message may have been missed. Waiting is the usual state, not a verdict."
+  },
+  {
+    text: "A relative sounds short with you on a call.",
+    fact: "They were brief on the phone.",
+    assume: "That they're upset with you.",
+    other: "They may be tired, distracted, worried about something else, or on a bad connection. Short calls are often just short."
+  },
+  {
+    text: "Something you used to find easy feels harder lately.",
+    fact: "The task feels more effortful than before.",
+    assume: "That you've lost the ability.",
+    other: "Stress, rest and workload all affect performance. Skills fluctuate, and expectations may have risen quietly too."
+  },
+  {
+    text: "A stranger glances at you and looks away.",
+    fact: "Someone looked in your direction briefly.",
+    assume: "That they were judging how you look.",
+    other: "Glancing is reflexive. They may have been looking past you or thinking about something else entirely."
+  },
+  {
+    text: "You sent an invitation and haven't had an answer.",
+    fact: "There's no reply to the invite yet.",
+    assume: "That they don't want to come.",
+    other: "They may not have seen it, may be checking their schedule, or plan to reply later. Invitations are easy to lose in a busy inbox."
+  },
+  {
+    text: "Someone interrupts you in the middle of a sentence.",
+    fact: "They started speaking before you finished.",
+    assume: "That they don't respect what you're saying.",
+    other: "Some people overlap when they're engaged or excited. Conversation styles differ, and it may say more about their habits than about you."
+  },
+  {
+    text: "A friend reaches a milestone you haven't, and you feel behind.",
+    fact: "They've done something you haven't done yet.",
+    assume: "That you're falling behind in life.",
+    other: "People follow different timelines. You usually see someone else's highlights and not their whole picture."
+  },
+  {
+    text: "A teammate answers someone else's message but not yours.",
+    fact: "They replied to another message and not to yours.",
+    assume: "That they're avoiding you.",
+    other: "Yours may not have needed a reply, or they may have missed it. Replies follow what's urgent, not who matters."
+  },
+  {
+    text: "You feel nervous before an event and decide it will go badly.",
+    fact: "You feel nervous right now.",
+    assume: "That the feeling predicts how it will go.",
+    other: "Nervousness often shows up around things we care about. A feeling is not a forecast, and many things go well despite jitters."
+  },
+  {
+    text: "Someone says \"we should hang out sometime\" and nothing happens.",
+    fact: "It was said, and no plan has been made.",
+    assume: "That they didn't mean it.",
+    other: "It's a casual phrase. Both people may be waiting for the other to suggest a day, and a specific suggestion often brings it back to life."
+  },
+  {
+    text: "The person serving you seems unfriendly.",
+    fact: "Their manner was curt.",
+    assume: "That it's about you.",
+    other: "They may be in the middle of a long shift or a hard day. Many people are the same with everyone."
+  },
+  {
+    text: "You feel guilty after saying no to a request.",
+    fact: "You declined, and now you feel guilty.",
+    assume: "That the guilt proves you did something wrong, or that they resent you.",
+    other: "Guilt can follow any boundary, including a reasonable one. The other person often accepts quickly. Feeling bad isn't proof of wrongdoing."
+  },
+  {
+    text: "A friend posts something vague and sad online.",
+    fact: "There's a short, unclear post.",
+    assume: "That you know what it's about, or that it's about you.",
+    other: "It could be about almost anything. A simple \"thinking of you\" is usually better than guessing."
+  },
+  {
+    text: "Someone looks serious while you're talking to them.",
+    fact: "Their expression looked serious.",
+    assume: "That they disagree or disapprove.",
+    other: "Concentrating often looks serious. Some faces rest that way, and they may be taking it in carefully."
+  },
+  {
+    text: "You feel relieved when plans are cancelled, then worry about what that means.",
+    fact: "You felt relief when the plans fell through.",
+    assume: "That it means you don't like the person, or that something is wrong with you.",
+    other: "Relief can come from needing rest or from a full week. It says much less about the person than it feels like it does."
+  },
+  {
+    text: "You reread an old message and it sounds colder than you remember.",
+    fact: "You're reading words on a screen, today.",
+    assume: "That the sender was cold back then.",
+    other: "Text carries no tone of voice, and your mood now colours how you read it. Reread in a different mood, it may sound different."
   }
 ];
 
@@ -108,6 +288,90 @@ const THOUGHTS = [
   {
     q: "Do we make decisions first and explain them later, or reason first and then decide?",
     r: "Research on intuition and rationalisation suggests it's often a mix. Many quick judgements come first, and reasoning then justifies, checks or revises them. Slowing down tends to help most with decisions that matter."
+  },
+  {
+    q: "Think of something you believed strongly five years ago and see differently now. What changed: the evidence, or you?",
+    r: "Research on this suggests people readily see how much they've changed in the past, but expect to change much less in the future. The you of five years from now is probably more different than it feels."
+  },
+  {
+    q: "If a friend described your day, what would they notice that you usually skip over?",
+    r: "We tend to judge ourselves by our intentions and others by their actions. An outside description often highlights effort and kindness that feel too ordinary to us to count."
+  },
+  {
+    q: "Is it better to be remembered for what you did, or for how you made people feel?",
+    r: "Memory research suggests emotional tone often outlasts the details of an interaction. People may forget the exact words and still keep the feeling."
+  },
+  {
+    q: "What are you quietly good at that you rarely get credit for?",
+    r: "Skills that come easily tend to feel unremarkable to the person who has them, so we undervalue exactly what comes naturally to us."
+  },
+  {
+    q: "When you picture yourself a few years from now, does that person feel like you or like a stranger?",
+    r: "Some studies suggest people think about their future selves in ways that resemble how they think about other people. Feeling connected to the future self may change how we treat it today."
+  },
+  {
+    q: "What small habit changes your mood more than it should?",
+    r: "Small routines can act as anchors. Sleep, light, movement and food all influence mood more than we usually credit, and tiny habits are easier to keep than big plans."
+  },
+  {
+    q: "Are you better at giving advice or taking it?",
+    r: "Researchers have found people often reason more wisely about other people's problems than their own, a pattern sometimes called Solomon's paradox. Imagining it's a friend's situation can help."
+  },
+  {
+    q: "Which unwritten rule did you pick up growing up that you've never really questioned?",
+    r: "Many of our everyday rules are absorbed, not chosen: how to behave, what counts as success, when to rest. Noticing them is the first step to deciding which ones you'd keep."
+  },
+  {
+    q: "Is it harder to forgive others or to forgive yourself?",
+    r: "Studies on self-compassion find that many people are noticeably harsher with themselves than they would be with a friend in the same situation."
+  },
+  {
+    q: "What does being understood feel like? Can you remember a moment when you felt it?",
+    r: "Psychologists studying close relationships describe feeling understood, valued and cared for as perceived responsiveness. It's often less about agreement and more about feeling truly heard."
+  },
+  {
+    q: "If your mind had a typical weather pattern, what would the forecast be today?",
+    r: "Putting a feeling into words, even through a metaphor, can make it feel less overwhelming. Researchers call this affect labelling, and some brain-imaging studies suggest it can dial down emotional intensity."
+  },
+  {
+    q: "Which is more tiring: doing too much, or having too little to do?",
+    r: "In one well-known study, many people chose to give themselves a mild electric shock rather than sit alone with their thoughts for a few minutes. Boredom and stillness can be harder than they sound."
+  },
+  {
+    q: "Do you notice more what people say, or what they leave unsaid?",
+    r: "Reading between the lines is a real skill, but people are usually less accurate at reading others than they feel they are. Checking gently often beats assuming."
+  },
+  {
+    q: "If kindness were a skill instead of a trait, how would you practise it?",
+    r: "Research on compassion and loving-kindness training suggests these qualities can be strengthened with practice, which means they're less fixed than we often think."
+  },
+  {
+    q: "What would you try if you knew nobody would be watching or judging?",
+    r: "We tend to overestimate how much others notice and remember what we do (the spotlight effect). Often, far fewer people are watching than it feels like."
+  },
+  {
+    q: "Is a memory more yours when it's accurate, or when it matters?",
+    r: "Memory is reconstructive: each time we recall something we rebuild it, and details can shift. Feeling very confident about a memory isn't a guarantee that it's accurate."
+  },
+  {
+    q: "Do you find meaning in coincidences, or write them off?",
+    r: "Human minds are tuned to find patterns, which helps us in many ways but sometimes links things that aren't connected. Both the meaning-finders and the sceptics are using the same machinery."
+  },
+  {
+    q: "What did you enjoy as a kid that you've stopped doing for no good reason?",
+    r: "Many people drop playful activities as life fills up, not because they stopped enjoying them. Some researchers think play remains valuable well into adulthood."
+  },
+  {
+    q: "Are you more of a planner or an improviser? Has it ever surprised you?",
+    r: "Planners aren't immune to the planning fallacy: people tend to underestimate how long tasks will take, even when similar ones ran late before. Improvisers and planners both get caught out by it."
+  },
+  {
+    q: "What makes a place feel like somewhere you can really relax?",
+    r: "Environmental psychology points to a sense of control, predictability, and, for many people, natural elements. Some research suggests time in green spaces can help restore attention."
+  },
+  {
+    q: "What's a question you wish people asked you more often?",
+    r: "Studies of conversations suggest people who ask follow-up questions are generally liked more, and that we often underestimate how much people enjoy being asked about themselves."
   }
 ];
 
@@ -135,11 +399,20 @@ function toast(text, ms = 3500) {
   toastTimer = setTimeout(() => t.classList.remove("show"), ms);
 }
 
-function randomIndex(len, avoid) {
-  if (len < 2) return 0;
-  let i;
-  do { i = Math.floor(Math.random() * len); } while (i === avoid);
-  return i;
+// Shuffled "decks": each item appears once before any repeats.
+const decks = {};
+function draw(name, len, last) {
+  if (!decks[name] || !decks[name].length) {
+    const a = Array.from({ length: len }, (_, i) => i);
+    for (let i = len - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    // don't open a new round with the item she just saw
+    if (len > 1 && a[a.length - 1] === last) a.reverse();
+    decks[name] = a;
+  }
+  return decks[name].pop();
 }
 
 /* ==========================================================
@@ -236,7 +509,7 @@ let factIdx = -1;
 let factStep = 0;
 
 function showScenario() {
-  factIdx = randomIndex(SCENARIOS.length, factIdx);
+  factIdx = draw("fact", SCENARIOS.length, factIdx);
   factStep = 0;
   const s = SCENARIOS[factIdx];
   $("fact-scenario").textContent = s.text;
@@ -267,7 +540,7 @@ $("fact-another").addEventListener("click", showScenario);
 let thIdx = -1;
 
 function showThought() {
-  thIdx = randomIndex(THOUGHTS.length, thIdx);
+  thIdx = draw("thought", THOUGHTS.length, thIdx);
   $("th-q").textContent = THOUGHTS[thIdx].q;
   $("th-a").value = "";
   $("th-r").hidden = true;
